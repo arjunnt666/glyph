@@ -1,4 +1,5 @@
-//! Text runs, metrics, and simple wrapping stubs.
+//! Text runs, metrics, and greedy line wrapping. Metrics are
+//! monospace estimates (0.6em advance), not real font data.
 
 use glyph_core::{Result, Size};
 use serde::{Deserialize, Serialize};
@@ -13,7 +14,12 @@ pub struct TextStyle {
 
 impl Default for TextStyle {
     fn default() -> Self {
-        Self { font_family: "sans-serif".into(), font_size: 16.0, font_weight: 400, line_height: 1.2 }
+        Self {
+            font_family: "sans-serif".into(),
+            font_size: 16.0,
+            font_weight: 400,
+            line_height: 1.2,
+        }
     }
 }
 
@@ -44,12 +50,20 @@ pub fn shape(run: &TextRun) -> Result<ShapedText> {
     let advance = run.style.font_size * 0.6;
     for (i, _) in run.text.chars().enumerate() {
         glyphs.push(ShapedGlyph {
-            cluster: i as u32, x_advance: advance, y_advance: 0.0, x_offset: 0.0, y_offset: 0.0,
+            cluster: i as u32,
+            x_advance: advance,
+            y_advance: 0.0,
+            x_offset: 0.0,
+            y_offset: 0.0,
         });
     }
     let width = glyphs.len() as f32 * advance;
     let height = run.style.font_size * run.style.line_height;
-    Ok(ShapedText { glyphs, width, height })
+    Ok(ShapedText {
+        glyphs,
+        width,
+        height,
+    })
 }
 
 pub fn measure(run: &TextRun, max_width: Option<f32>) -> Result<Size<f32>> {

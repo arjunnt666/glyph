@@ -106,7 +106,6 @@ impl Path {
     }
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -125,4 +124,3 @@ mod tests {
         assert_eq!((x0, y0, x1, y1), (10.0, 20.0, 50.0, 35.0));
     }
 }
-

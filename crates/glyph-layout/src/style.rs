@@ -1,17 +1,39 @@
-use serde::{Deserialize, Serialize};
 use glyph_core::Length;
+use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-pub enum FlexDirection { Row, Column, RowReverse, ColumnReverse }
+pub enum FlexDirection {
+    Row,
+    Column,
+    RowReverse,
+    ColumnReverse,
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-pub enum Justify { FlexStart, FlexEnd, Center, SpaceBetween, SpaceAround, SpaceEvenly }
+pub enum Justify {
+    FlexStart,
+    FlexEnd,
+    Center,
+    SpaceBetween,
+    SpaceAround,
+    SpaceEvenly,
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-pub enum Align { FlexStart, FlexEnd, Center, Stretch, Baseline }
+pub enum Align {
+    FlexStart,
+    FlexEnd,
+    Center,
+    Stretch,
+    Baseline,
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-pub enum FlexWrap { NoWrap, Wrap, WrapReverse }
+pub enum FlexWrap {
+    NoWrap,
+    Wrap,
+    WrapReverse,
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Style {
@@ -35,11 +57,21 @@ pub struct Style {
 }
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize)]
-pub struct Edges { pub top: Length, pub right: Length, pub bottom: Length, pub left: Length }
+pub struct Edges {
+    pub top: Length,
+    pub right: Length,
+    pub bottom: Length,
+    pub left: Length,
+}
 
 impl Default for Edges {
     fn default() -> Self {
-        Self { top: Length::Px(0.0), right: Length::Px(0.0), bottom: Length::Px(0.0), left: Length::Px(0.0) }
+        Self {
+            top: Length::Px(0.0),
+            right: Length::Px(0.0),
+            bottom: Length::Px(0.0),
+            left: Length::Px(0.0),
+        }
     }
 }
 

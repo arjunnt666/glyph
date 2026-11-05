@@ -15,10 +15,18 @@ pub struct Stroke {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-pub enum LineCap { Butt, Round, Square }
+pub enum LineCap {
+    Butt,
+    Round,
+    Square,
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-pub enum LineJoin { Miter, Round, Bevel }
+pub enum LineJoin {
+    Miter,
+    Round,
+    Bevel,
+}
 
 impl Default for Stroke {
     fn default() -> Self {
@@ -41,11 +49,17 @@ pub struct Fill {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-pub enum FillRule { NonZero, EvenOdd }
+pub enum FillRule {
+    NonZero,
+    EvenOdd,
+}
 
 impl Default for Fill {
     fn default() -> Self {
-        Self { color: Color::Solid(Rgba::black()), rule: FillRule::NonZero }
+        Self {
+            color: Color::Solid(Rgba::black()),
+            rule: FillRule::NonZero,
+        }
     }
 }
 

@@ -1,14 +1,14 @@
 //! Flex-inspired layout engine.
 
-pub mod style;
-pub mod node;
 pub mod engine;
+pub mod node;
+pub mod style;
 
-pub use style::{Style, FlexDirection, Justify, Align, FlexWrap};
-pub use node::{LayoutNode, NodeId};
 pub use engine::LayoutEngine;
+pub use node::{LayoutNode, NodeId};
+pub use style::{Align, FlexDirection, FlexWrap, Justify, Style};
 
-use glyph_core::{Result, Rect};
+use glyph_core::Rect;
 
 #[derive(Debug, Clone)]
 pub struct LayoutResult {

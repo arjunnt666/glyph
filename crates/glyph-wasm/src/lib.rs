@@ -1,18 +1,20 @@
-//! WASM entry points (stub).
+//! C ABI entry points used by the wasm build.
 
 use glyph_core::Size;
-use glyph_render::{SvgRenderer, Renderer};
+use glyph_render::{Renderer, SvgRenderer};
 use glyph_scene::Scene;
 
+/// Renders an empty scene and returns the SVG length in bytes, or 0 on error.
+/// Mostly useful as a smoke test that the module loaded.
 #[no_mangle]
 pub extern "C" fn glyph_render_empty_svg(width: f32, height: f32) -> u32 {
-    let mut r = SvgRenderer::new();
-    let scene = Scene::new();
-    let _ = r.render(&scene, Size::new(width, height));
-    0
+    SvgRenderer::new()
+        .render(&Scene::new(), Size::new(width, height))
+        .map(|b| b.len() as u32)
+        .unwrap_or(0)
 }
 
 #[no_mangle]
 pub extern "C" fn glyph_version() -> *const std::os::raw::c_char {
-    b"0.1.0\0".as_ptr() as *const _
+    c"0.1.0".as_ptr()
 }

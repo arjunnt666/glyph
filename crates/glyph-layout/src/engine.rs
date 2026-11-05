@@ -1,8 +1,8 @@
-use std::collections::HashMap;
-use glyph_core::{Result, Rect, Size, Point};
-use crate::node::{LayoutNode, NodeId, ComputedLayout};
+use crate::node::{ComputedLayout, LayoutNode, NodeId};
 use crate::style::Style;
 use crate::LayoutResult;
+use glyph_core::{Point, Rect, Result, Size};
+use std::collections::HashMap;
 
 pub struct LayoutEngine {
     nodes: HashMap<NodeId, LayoutNode>,
@@ -11,7 +11,10 @@ pub struct LayoutEngine {
 
 impl LayoutEngine {
     pub fn new() -> Self {
-        Self { nodes: HashMap::new(), next_id: 1 }
+        Self {
+            nodes: HashMap::new(),
+            next_id: 1,
+        }
     }
 
     pub fn create_node(&mut self, style: Style) -> NodeId {
@@ -29,14 +32,21 @@ impl LayoutEngine {
 
     pub fn layout(&mut self, root: NodeId, available: Size<f32>) -> Result<LayoutResult> {
         self.layout_node(root, Point::zero(), available)?;
-        let bounds = self.nodes.get(&root).and_then(|n| n.layout.as_ref())
+        let bounds = self
+            .nodes
+            .get(&root)
+            .and_then(|n| n.layout.as_ref())
             .map(|l| l.bounds)
             .unwrap_or_else(|| Rect::new(0.0, 0.0, available.width, available.height));
         Ok(LayoutResult { root, bounds })
     }
 
     fn layout_node(&mut self, id: NodeId, origin: Point<f32>, available: Size<f32>) -> Result<()> {
-        let children = self.nodes.get(&id).map(|n| n.children.clone()).unwrap_or_default();
+        let children = self
+            .nodes
+            .get(&id)
+            .map(|n| n.children.clone())
+            .unwrap_or_default();
         let mut y = origin.y;
         for child in &children {
             let child_size = Size::new(available.width, 40.0);
@@ -45,7 +55,10 @@ impl LayoutEngine {
         }
         if let Some(node) = self.nodes.get_mut(&id) {
             node.layout = Some(ComputedLayout {
-                bounds: Rect { origin, size: available },
+                bounds: Rect {
+                    origin,
+                    size: available,
+                },
                 content_size: available,
             });
         }
@@ -54,5 +67,7 @@ impl LayoutEngine {
 }
 
 impl Default for LayoutEngine {
-    fn default() -> Self { Self::new() }
+    fn default() -> Self {
+        Self::new()
+    }
 }

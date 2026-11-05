@@ -1,13 +1,13 @@
 //! Core geometry, colors, and error types for Glyph.
 
-pub mod geom;
 pub mod color;
 pub mod error;
+pub mod geom;
 pub mod size;
 
-pub use geom::{Point, Rect, Size, Transform, Affine};
 pub use color::{Color, Rgba};
 pub use error::{GlyphError, Result};
+pub use geom::{Affine, Point, Rect, Size, Transform};
 pub use size::Length;
 
 pub type Pt = Point<f32>;

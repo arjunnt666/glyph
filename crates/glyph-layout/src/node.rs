@@ -1,5 +1,5 @@
-use glyph_core::{Rect, Size};
 use crate::style::Style;
+use glyph_core::{Rect, Size};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct NodeId(pub u32);
@@ -20,6 +20,11 @@ pub struct ComputedLayout {
 
 impl LayoutNode {
     pub fn new(id: NodeId, style: Style) -> Self {
-        Self { id, style, children: Vec::new(), layout: None }
+        Self {
+            id,
+            style,
+            children: Vec::new(),
+            layout: None,
+        }
     }
 }

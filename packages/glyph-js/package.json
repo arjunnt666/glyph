@@ -1,7 +1,7 @@
 {
   "name": "@glyph/js",
   "version": "0.1.0",
-  "description": "JS bindings for Glyph 2d graphics engine (stub)",
+  "description": "JS bindings for Glyph 2d graphics engine",
   "main": "dist/index.js",
   "scripts": { "build": "tsc", "test": "echo no tests yet" },
   "license": "MIT",
